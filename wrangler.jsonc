@@ -1,0 +1,22 @@
+{
+  "name": "choo-choo-mcp",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-12-08",
+  "routes": [
+    {
+      "pattern": "choo-choo.mcp.scot",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  }
+}

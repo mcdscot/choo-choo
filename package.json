@@ -1,0 +1,11 @@
+{
+  "name": "choo-choo-mcp",
+  "version": "0.2.0",
+  "type": "module",
+  "private": true,
+  "description": "Zero-dependency Cloudflare Worker MCP server for UK National Rail Darwin live train data",
+  "scripts": {
+    "test": "node --test tests_worker/worker.test.mjs",
+    "deploy": "wrangler deploy"
+  }
+}
