@@ -1,0 +1,37 @@
+# Copy to git-ignored fly.toml before deploying:
+#   cp fly.example.toml fly.toml
+# Then set secrets (never put keys in this file):
+#   fly secrets set RDM_API_KEY="..."
+# Optional custom domain:
+#   fly certs add choo-choo.mcp.scot
+
+app = "choo-choo-mcp-mcdscot"
+primary_region = "lhr"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  HOST = "0.0.0.0"
+  PORT = "8080"
+  TZ = "Europe/London"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/healthz"
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1

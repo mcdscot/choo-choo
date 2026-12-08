@@ -1,0 +1,43 @@
+[project]
+name = "network-rail-mcp"
+version = "0.1.0"
+description = "Read-only Network Rail Darwin MCP server backed by the Rail Data Marketplace JSON API"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1,<1.0",
+    "mcp>=1.25.0,<2.0",
+    "starlette>=0.45.0,<1.0",
+    "uvicorn>=0.34.0,<1.0",
+]
+
+[project.scripts]
+network-rail-mcp = "network_rail_mcp.server:main"
+rail-smoke-test = "network_rail_mcp.smoke_test:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/network_rail_mcp"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "respx>=0.22.0",
+    "ruff>=0.9.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local config (never commit!)
+.env
+.env.*
+!.env.example
+fly.toml
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
