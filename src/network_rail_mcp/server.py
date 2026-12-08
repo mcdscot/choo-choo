@@ -175,6 +175,7 @@ def main() -> None:
         app,
         host=settings.host,
         port=settings.port,
+        proxy_headers=True,
         access_log=False,
         log_level="warning",
     )

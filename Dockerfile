@@ -31,4 +31,4 @@ USER appuser
 
 EXPOSE 8080
 
-CMD ["uv", "run", "--no-sync", "network-rail-mcp"]
+CMD ["/app/.venv/bin/network-rail-mcp"]
